@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>The Daily Crumb — Bakery &amp; Café</title>
+    <meta name="description" content="The Daily Crumb is a small neighbourhood bakery. Fresh bread, croissants and cakes every morning. Call or WhatsApp to order." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #fff8ef;
+        --bg-soft: #fdeed9;
+        --surface: #ffffff;
+        --ink: #2e1b10;
+        --ink-soft: #6d5138;
+        --line: #ecd9bf;
+        --accent: #bc4c17;
+        --accent-ink: #ffffff;
+        --accent-soft: #fbe3cf;
+        --wa: #1da851;
+        --wa-ink: #ffffff;
+        --brown-band: #33200f;
+        --brown-band-ink: #f7e8d2;
+        --brown-band-soft: #cdb091;
+        --shadow: 0 10px 30px rgba(84, 46, 12, 0.12);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #1c120b;
+          --bg-soft: #261910;
+          --surface: #2a1c11;
+          --ink: #f6ead9;
+          --ink-soft: #c9ab87;
+          --line: #46311d;
+          --accent: #e07f3e;
+          --accent-ink: #241305;
+          --accent-soft: #3d2712;
+          --wa: #25bd5c;
+          --wa-ink: #0c2413;
+          --brown-band: #120b06;
+          --brown-band-ink: #f7e8d2;
+          --brown-band-soft: #b08d64;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        font-size: 1rem;
+      }
+      img { display: block; max-width: 100%; }
+      a { color: inherit; }
+      .wrap { width: min(1060px, 100% - 2.5rem); margin-inline: auto; }
+
+      h1, h2, h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; line-height: 1.12; margin: 0; }
+      h2 { font-size: clamp(1.65rem, 4.5vw, 2.3rem); margin-bottom: 0.6rem; }
+      .section { padding: 3.2rem 0; }
+      .section p.lead { color: var(--ink-soft); max-width: 56ch; margin: 0.2rem 0 0; }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in { display: flex; align-items: center; gap: 1rem; min-height: 60px; }
+      .brand { font-family: "DM Serif Display", Georgia, serif; font-size: 1.25rem; text-decoration: none; white-space: nowrap; }
+      .brand span { color: var(--accent); }
+      .topnav { margin-left: auto; display: flex; align-items: center; gap: 0.25rem; }
+      .topnav a.link {
+        text-decoration: none; font-weight: 500; font-size: 0.95rem;
+        padding: 0.55rem 0.7rem; border-radius: 8px; min-height: 40px; display: inline-flex; align-items: center;
+      }
+      .topnav a.link:hover { background: var(--bg-soft); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        text-decoration: none; font-weight: 700; border-radius: 999px;
+        padding: 0.7rem 1.3rem; min-height: 48px; font-size: 1rem; border: 0; cursor: pointer;
+        transition: transform 0.15s ease, filter 0.15s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn-call { background: var(--accent); color: var(--accent-ink); }
+      .btn-call:hover { filter: brightness(1.07); }
+      .btn-wa { background: var(--wa); color: var(--wa-ink); }
+      .btn-wa:hover { filter: brightness(1.07); }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+      .btn-small { min-height: 40px; padding: 0.45rem 1rem; font-size: 0.92rem; }
+      .btn svg { width: 19px; height: 19px; flex: none; }
+      @media (max-width: 640px) { .topnav a.link { display: none; } }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 2.4rem 0 3rem; }
+      .hero-grid { display: grid; gap: 2rem; align-items: center; }
+      @media (min-width: 860px) { .hero-grid { grid-template-columns: 1fr 1.15fr; gap: 3rem; } }
+      .hero h1 { font-size: clamp(2.4rem, 7vw, 3.9rem); }
+      .hero h1 em { font-style: normal; color: var(--accent); }
+      .hero .tagline { font-size: 1.13rem; color: var(--ink-soft); margin: 1rem 0 0; max-width: 44ch; }
+      .status {
+        display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.2rem;
+        background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px;
+        padding: 0.4rem 0.9rem; font-size: 0.92rem; font-weight: 500;
+      }
+      .status .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--wa); flex: none; }
+      .status.closed .dot { background: var(--accent); }
+      .hero-cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.5rem; }
+      .hero-cta .btn { flex: 1 1 150px; }
+      @media (min-width: 860px) { .hero-cta .btn { flex: 0 1 auto; padding-inline: 1.6rem; } }
+      .hero-photo { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+      .hero-photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+      @media (min-width: 860px) { .hero-photo img { aspect-ratio: 16 / 11; } }
+      .hero-facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; margin-top: 1.4rem; font-size: 0.95rem; color: var(--ink-soft); }
+      .hero-facts strong { color: var(--ink); font-weight: 700; }
+
+      /* ---------- What we bake / products ---------- */
+      .band { background: var(--bg-soft); border-block: 1px solid var(--line); }
+      .products { display: grid; gap: 1rem; margin-top: 1.8rem; }
+      @media (min-width: 700px) { .products { grid-template-columns: repeat(3, 1fr); } }
+      .product-card { margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; }
+      .product-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+      .product-body { padding: 1rem 1.1rem 1.15rem; display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
+      .product-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.7rem; }
+      .product-name { font-weight: 700; font-size: 1.08rem; }
+      .product-price { font-weight: 700; color: var(--accent); white-space: nowrap; }
+      .product-desc { color: var(--ink-soft); font-size: 0.93rem; margin: 0; flex: 1; }
+      .btn-order {
+        margin-top: 0.8rem; width: 100%; min-height: 48px;
+        background: var(--accent); color: var(--accent-ink);
+      }
+      .btn-order:hover { filter: brightness(1.07); }
+      .menu-list { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 0 3rem; }
+      @media (min-width: 760px) { .menu-list { grid-template-columns: 1fr 1fr; } }
+      .menu-list li { padding: 0.95rem 0; border-bottom: 1px dashed var(--line); }
+      .menu-row { display: flex; align-items: baseline; gap: 0.6rem; }
+      .menu-name { font-weight: 700; font-size: 1.05rem; }
+      .menu-dots { flex: 1; border-bottom: 2px dotted var(--ink-soft); opacity: 0.45; transform: translateY(-4px); }
+      .menu-price { font-weight: 700; color: var(--accent); white-space: nowrap; }
+      .menu-desc { color: var(--ink-soft); font-size: 0.93rem; margin-top: 0.15rem; max-width: 42ch; }
+      .btn-order-small {
+        margin-top: 0.6rem; min-height: 44px; padding: 0.5rem 1.15rem; font-size: 0.95rem;
+        background: var(--accent); color: var(--accent-ink);
+      }
+      .btn-order-small:hover { filter: brightness(1.07); }
+      .menu-note { margin-top: 1.4rem; color: var(--ink-soft); font-size: 0.95rem; }
+      .menu-note a { color: var(--accent); font-weight: 700; }
+
+      /* ---------- Visit ---------- */
+      .visit { background: var(--brown-band); color: var(--brown-band-ink); }
+      .visit h2 { color: var(--brown-band-ink); }
+      .visit-grid { display: grid; gap: 2.2rem; margin-top: 0.6rem; }
+      @media (min-width: 820px) { .visit-grid { grid-template-columns: 1fr 1fr; gap: 3.5rem; } }
+      .visit h3 { font-size: 1.25rem; margin-bottom: 0.7rem; }
+      .visit p { color: var(--brown-band-soft); margin: 0.3rem 0; }
+      .visit p strong { color: var(--brown-band-ink); }
+      .hours { width: 100%; border-collapse: collapse; }
+      .hours td { padding: 0.5rem 0; border-bottom: 1px solid rgba(247, 232, 210, 0.16); color: var(--brown-band-soft); }
+      .hours td:last-child { text-align: right; color: var(--brown-band-ink); font-weight: 500; }
+      .hours tr.today td { color: var(--accent); font-weight: 700; }
+      .hours tr.today td:last-child { color: var(--accent); }
+      .visit .btn-ghost { border-color: rgba(247, 232, 210, 0.4); color: var(--brown-band-ink); margin-top: 1.1rem; }
+
+      /* ---------- Contact ---------- */
+      .contact-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 2rem 1.5rem; text-align: center; margin-top: 0.5rem;
+      }
+      @media (min-width: 700px) { .contact-card { padding: 2.6rem 2rem; } }
+      .contact-card p { color: var(--ink-soft); margin: 0.4rem auto 0; max-width: 46ch; }
+      .contact-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; margin-top: 1.5rem; }
+      .contact-actions .btn { flex: 1 1 200px; max-width: 320px; min-height: 54px; font-size: 1.05rem; }
+      .phone-big { font-family: "DM Serif Display", Georgia, serif; font-size: clamp(1.5rem, 5vw, 2rem); margin-top: 1.3rem; }
+      .phone-big a { text-decoration: none; color: var(--accent); }
+
+      footer { padding: 2rem 0 6.5rem; text-align: center; color: var(--ink-soft); font-size: 0.9rem; }
+      @media (min-width: 721px) { footer { padding-bottom: 2.5rem; } }
+      footer .fname { font-family: "DM Serif Display", Georgia, serif; font-size: 1.1rem; color: var(--ink); }
+
+      /* ---------- Sticky mobile contact bar ---------- */
+      .sticky-bar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+        display: none; gap: 0.6rem; padding: 0.6rem 0.8rem calc(0.6rem + env(safe-area-inset-bottom));
+        background: color-mix(in srgb, var(--bg) 92%, transparent);
+        backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+      }
+      .sticky-bar .btn { flex: 1; min-height: 52px; }
+      @media (max-width: 720px) { .sticky-bar { display: flex; } }
+
+      /* ---------- Checkout ---------- */
+      dialog.checkout {
+        border: 1px solid var(--line); padding: 0; background: var(--surface); color: var(--ink);
+        border-radius: 16px; width: min(94vw, 520px); max-height: 92dvh; overflow-y: auto;
+        box-shadow: var(--shadow);
+      }
+      dialog.checkout::backdrop { background: rgba(12, 6, 2, 0.72); }
+      .co-in { padding: 1.4rem 1.3rem 1.5rem; position: relative; }
+      .co-close {
+        position: absolute; top: 0.7rem; right: 0.7rem; width: 44px; height: 44px; border-radius: 50%;
+        border: 1px solid var(--line); background: var(--bg-soft); color: var(--ink); font-size: 1.3rem; cursor: pointer; line-height: 1;
+      }
+      .co-in h2 { font-size: 1.55rem; padding-right: 2.6rem; }
+      .co-product { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 0.9rem; padding: 0.85rem 1rem; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; }
+      .co-product .pname { font-weight: 700; font-size: 1.05rem; }
+      .co-product .pprice { font-weight: 700; color: var(--accent); white-space: nowrap; }
+      .co-qty { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+      .co-qty label { font-weight: 700; }
+      .qty-ctrl { display: inline-flex; align-items: center; gap: 0.2rem; border: 1.5px solid var(--line); border-radius: 999px; padding: 0.25rem; }
+      .qty-ctrl button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--bg-soft); color: var(--ink); font-size: 1.35rem; font-weight: 700; cursor: pointer; line-height: 1; }
+      .qty-ctrl output { min-width: 2.2rem; text-align: center; font-weight: 700; font-size: 1.1rem; }
+      .co-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px dashed var(--line); font-size: 1.05rem; }
+      .co-total strong { font-size: 1.3rem; color: var(--accent); }
+      .co-form { margin-top: 1.1rem; display: grid; gap: 0.85rem; }
+      .co-form label.f { display: grid; gap: 0.35rem; font-weight: 700; font-size: 0.95rem; }
+      .co-form input, .co-form textarea {
+        font: inherit; font-weight: 400; color: var(--ink); background: var(--bg);
+        border: 1.5px solid var(--line); border-radius: 10px; padding: 0.7rem 0.85rem; width: 100%; min-height: 48px;
+      }
+      .co-form textarea { min-height: 74px; resize: vertical; }
+      .co-form input:focus, .co-form textarea:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+      fieldset.pay { border: 0; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
+      fieldset.pay legend { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.55rem; padding: 0; }
+      .pay-opt {
+        display: flex; gap: 0.7rem; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 10px;
+        padding: 0.75rem 0.9rem; cursor: pointer; font-weight: 500;
+      }
+      .pay-opt input { margin-top: 0.25rem; width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+      .pay-opt span small { display: block; color: var(--ink-soft); font-weight: 400; font-size: 0.88rem; }
+      .pay-opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+      .co-actions { display: grid; gap: 0.6rem; margin-top: 0.4rem; }
+      .co-actions .btn { width: 100%; min-height: 54px; font-size: 1.03rem; }
+      .co-note { color: var(--ink-soft); font-size: 0.88rem; margin: 0; text-align: center; }
+    </style>
+  </head>
+  <body>
+
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#top">The Daily <span>Crumb</span></a>
+        <nav class="topnav" aria-label="Page sections">
+          <a class="link" href="#about">About</a>
+          <a class="link" href="#menu">What we bake</a>
+          <a class="link" href="#visit">Visit us</a>
+          <a class="btn btn-call btn-small" href="tel:+923001234567">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+            Call us
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+
+      <!-- Hero -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <h1>Fresh bread, <em>every morning.</em></h1>
+            <p class="tagline">The Daily Crumb is a small family bakery. We bake in small batches all day, so whatever you pick up is warm, fresh and made that same morning.</p>
+            <p class="status" id="openStatus"><span class="dot"></span><span id="openStatusText">Checking today's hours…</span></p>
+            <div class="hero-cta">
+              <a class="btn btn-call" href="tel:+923001234567">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+                Call to order
+              </a>
+              <a class="btn btn-wa" href="https://wa.me/923001234567?text=Hi!%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15.22L2 22l4.9-1.5A9.94 9.94 0 1 0 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.95.97-3.04-.2-.31a8.2 8.2 0 1 1 6.84 3.73zm4.5-6.14c-.25-.13-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.63.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.35-.76-1.84-.2-.48-.41-.42-.55-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.46-.58 1.67-1.14.21-.56.21-1.04.14-1.14-.06-.1-.22-.16-.47-.28z"/></svg>
+                WhatsApp
+              </a>
+            </div>
+            <div class="hero-facts">
+              <span><strong>Open today</strong> <span id="todayHours">7:30 AM – 9:30 PM</span></span>
+              <span><strong>Find us</strong> Khayaban-e-Ittehad, DHA Phase 6</span>
+            </div>
+          </div>
+          <div class="hero-photo">
+            <img src="assets/hero.jpg" alt="Inside The Daily Crumb — shelves of fresh loaves and a counter full of pastries" fetchpriority="high" />
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="section" id="about" style="padding-top:0.5rem;">
+        <div class="wrap">
+          <h2>A small bakery, done properly</h2>
+          <p class="lead">We started The Daily Crumb in 2019 with one oven and a simple idea: bake less, but bake it fresh. Everything on the counter is made in our own kitchen — no frozen stock, nothing from yesterday. When the day's batch sells out, it's gone until tomorrow morning.</p>
+          <p class="lead" style="margin-top:0.9rem;">We also take orders for birthday and wedding cakes. Give us two days' notice and tell us what you have in mind — we'll handle the rest.</p>
+        </div>
+      </section>
+
+      <!-- What we bake — every item is listed once, with its photo, and every item can be ordered -->
+      <section class="section band" id="menu">
+        <div class="wrap">
+          <h2>What we bake</h2>
+          <p class="lead">Baked fresh through the day. Prices include everything — no surprises at the counter. Tap <strong>Order now</strong> on anything and checkout opens right here: pick how many, add your name, phone and address, choose how you'd like to pay, and the order goes straight to us on WhatsApp.</p>
+
+          <div class="products">
+            <article class="product-card">
+              <img src="assets/baker.jpg" alt="Our baker holding a fresh round sourdough loaf next to shelves of bread" loading="lazy" />
+              <div class="product-body">
+                <div class="product-top"><span class="product-name">Sourdough loaf</span><span class="product-price">Rs 450</span></div>
+                <p class="product-desc">Slow-fermented for 18 hours. Crisp crust, soft inside.</p>
+                <button type="button" class="btn btn-order" data-order data-name="Sourdough loaf" data-price="450">Order now</button>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="assets/croissants.jpg" alt="A tray of golden, freshly baked croissants" loading="lazy" />
+              <div class="product-body">
+                <div class="product-top"><span class="product-name">Butter croissant</span><span class="product-price">Rs 280</span></div>
+                <p class="product-desc">Flaky, golden, made with real butter. Out of the oven by 8 AM.</p>
+                <button type="button" class="btn btn-order" data-order data-name="Butter croissant" data-price="280">Order now</button>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="assets/cakes.jpg" alt="Slices of chocolate cake and tiramisu on plates in the display" loading="lazy" />
+              <div class="product-body">
+                <div class="product-top"><span class="product-name">Chocolate fudge cake · 1 lb</span><span class="product-price">Rs 1,450</span></div>
+                <p class="product-desc">Our most-ordered cake. Ready on the counter most days.</p>
+                <button type="button" class="btn btn-order" data-order data-name="Chocolate fudge cake · 1 lb" data-price="1450">Order now</button>
+              </div>
+            </article>
+          </div>
+
+          <ul class="menu-list">
+            <li>
+              <div class="menu-row"><span class="menu-name">Chocolate croissant</span><span class="menu-dots"></span><span class="menu-price">Rs 350</span></div>
+              <p class="menu-desc">Our butter croissant with a dark chocolate centre.</p>
+              <button type="button" class="btn btn-order-small" data-order data-name="Chocolate croissant" data-price="350">Order now</button>
+            </li>
+            <li>
+              <div class="menu-row"><span class="menu-name">Chicken patties · 2 pc</span><span class="menu-dots"></span><span class="menu-price">Rs 240</span></div>
+              <p class="menu-desc">The evening favourite. Best eaten warm with chai.</p>
+              <button type="button" class="btn btn-order-small" data-order data-name="Chicken patties · 2 pc" data-price="240">Order now</button>
+            </li>
+            <li>
+              <div class="menu-row"><span class="menu-name">Banana bread</span><span class="menu-dots"></span><span class="menu-price">Rs 650</span></div>
+              <p class="menu-desc">A full loaf, moist and not too sweet. Slices well, freezes well.</p>
+              <button type="button" class="btn btn-order-small" data-order data-name="Banana bread" data-price="650">Order now</button>
+            </li>
+            <li>
+              <div class="menu-row"><span class="menu-name">Custom birthday cake · 2 lb</span><span class="menu-dots"></span><span class="menu-price">Rs 2,800</span></div>
+              <p class="menu-desc">Your design, your message. Order 2 days ahead.</p>
+              <button type="button" class="btn btn-order-small" data-order data-name="Custom birthday cake · 2 lb" data-price="2800">Order now</button>
+            </li>
+            <li>
+              <div class="menu-row"><span class="menu-name">Karak chai</span><span class="menu-dots"></span><span class="menu-price">Rs 150</span></div>
+              <p class="menu-desc">Strong, milky and made to order at the counter.</p>
+              <button type="button" class="btn btn-order-small" data-order data-name="Karak chai" data-price="150">Order now</button>
+            </li>
+          </ul>
+          <p class="menu-note">Ordering for a party or office? <a href="https://wa.me/923001234567?text=Hi!%20I%27d%20like%20to%20ask%20about%20a%20bulk%20order." target="_blank" rel="noopener">Message us on WhatsApp</a> and we'll sort it out.</p>
+        </div>
+      </section>
+
+      <!-- Visit -->
+      <section class="section visit" id="visit">
+        <div class="wrap">
+          <h2>Visit us</h2>
+          <div class="visit-grid">
+            <div>
+              <h3>Where we are</h3>
+              <p><strong>The Daily Crumb</strong></p>
+              <p>Shop 3, Khayaban-e-Ittehad,<br />DHA Phase 6, Karachi</p>
+              <p style="margin-top:0.8rem;">Free parking outside. We're right next to the pharmacy — look for the orange sign.</p>
+              <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Khayaban-e-Ittehad+DHA+Phase+6+Karachi" target="_blank" rel="noopener">Get directions</a>
+            </div>
+            <div>
+              <h3>Opening hours</h3>
+              <table class="hours" id="hoursTable">
+                <tr data-days="1,2,3,4,5,6"><td>Monday – Saturday</td><td>7:30 AM – 9:30 PM</td></tr>
+                <tr data-days="0"><td>Sunday</td><td>8:00 AM – 2:00 PM</td></tr>
+              </table>
+              <p style="margin-top:0.9rem;">Fresh bread lands at <strong>7:30 AM</strong> and again at <strong>4 PM</strong>. Croissants sell out most days by noon — call ahead and we'll keep some aside for you.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section" id="contact">
+        <div class="wrap">
+          <div class="contact-card">
+            <h2>Order in one tap</h2>
+            <p>Call us, or send a WhatsApp message with what you'd like. We'll confirm your order and have it ready when you arrive.</p>
+            <div class="contact-actions">
+              <a class="btn btn-call" href="tel:+923001234567">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+                Call 0300 123 4567
+              </a>
+              <a class="btn btn-wa" href="https://wa.me/923001234567?text=Hi!%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15.22L2 22l4.9-1.5A9.94 9.94 0 1 0 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.95.97-3.04-.2-.31a8.2 8.2 0 1 1 6.84 3.73zm4.5-6.14c-.25-.13-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.63.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.35-.76-1.84-.2-.48-.41-.42-.55-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.46-.58 1.67-1.14.21-.56.21-1.04.14-1.14-.06-.1-.22-.16-.47-.28z"/></svg>
+                WhatsApp us
+              </a>
+            </div>
+            <p class="phone-big"><a href="tel:+923001234567">0300 123 4567</a></p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p class="fname">The Daily Crumb</p>
+        <p>Bakery &amp; café · DHA Phase 6, Karachi · Open 7 days a week</p>
+      </div>
+    </footer>
+
+    <!-- Sticky one-tap contact bar (phones) -->
+    <div class="sticky-bar">
+      <a class="btn btn-call" href="tel:+923001234567">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+        Call
+      </a>
+      <a class="btn btn-wa" href="https://wa.me/923001234567?text=Hi!%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15.22L2 22l4.9-1.5A9.94 9.94 0 1 0 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.95.97-3.04-.2-.31a8.2 8.2 0 1 1 6.84 3.73zm4.5-6.14c-.25-.13-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.63.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.35-.76-1.84-.2-.48-.41-.42-.55-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.46-.58 1.67-1.14.21-.56.21-1.04.14-1.14-.06-.1-.22-.16-.47-.28z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+
+    <!-- Checkout — opens when any product's Order now button is tapped -->
+    <dialog class="checkout" id="checkout" aria-label="Checkout">
+      <div class="co-in">
+        <button type="button" class="co-close" id="coClose" aria-label="Close checkout">&times;</button>
+        <h2>Checkout</h2>
+        <div class="co-product">
+          <span class="pname" id="coName">Item</span>
+          <span class="pprice" id="coUnit">Rs 0</span>
+        </div>
+        <div class="co-qty">
+          <label for="coQtyOut">Quantity</label>
+          <span class="qty-ctrl">
+            <button type="button" id="qtyMinus" aria-label="One less">&minus;</button>
+            <output id="coQtyOut">1</output>
+            <button type="button" id="qtyPlus" aria-label="One more">+</button>
+          </span>
+        </div>
+        <div class="co-total"><span>Total</span><strong id="coTotal">Rs 0</strong></div>
+
+        <form class="co-form" id="coForm">
+          <label class="f">Your name
+            <input type="text" id="coCustName" autocomplete="name" placeholder="e.g. Ahmed Khan" required />
+          </label>
+          <label class="f">Phone number
+            <input type="tel" id="coCustPhone" autocomplete="tel" placeholder="03xx xxxxxxx" required />
+          </label>
+          <label class="f">Delivery address
+            <textarea id="coCustAddr" autocomplete="street-address" placeholder="House, street, area" required></textarea>
+          </label>
+          <fieldset class="pay">
+            <legend>How would you like to pay?</legend>
+            <label class="pay-opt">
+              <input type="radio" name="coPay" value="Cash on delivery" checked />
+              <span>Cash on delivery<small>Pay at your door when the order arrives.</small></span>
+            </label>
+            <label class="pay-opt">
+              <input type="radio" name="coPay" value="Online payment" />
+              <span>Online payment<small>We send you the payment details on WhatsApp and confirm your order there.</small></span>
+            </label>
+          </fieldset>
+          <div class="co-actions">
+            <button type="submit" class="btn btn-wa">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15.22L2 22l4.9-1.5A9.94 9.94 0 1 0 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.95.97-3.04-.2-.31a8.2 8.2 0 1 1 6.84 3.73zm4.5-6.14c-.25-.13-1.46-.72-1.69-.8-.22-.09-.39-.13-.55.12-.17.25-.63.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.35-.76-1.84-.2-.48-.41-.42-.55-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.46-.58 1.67-1.14.21-.56.21-1.04.14-1.14-.06-.1-.22-.16-.47-.28z"/></svg>
+              Place order on WhatsApp
+            </button>
+            <a class="btn btn-ghost" href="tel:+923001234567">Or call 0300 123 4567</a>
+          </div>
+          <p class="co-note">Your order opens in WhatsApp with everything filled in — just press send there and we confirm it. Prefer talking? Call us instead.</p>
+        </form>
+      </div>
+    </dialog>
+
+    <script>
+      (function () {
+        // ---- Opening hours: Mon–Sat 7:30–21:30, Sun 8:00–14:00 ----
+        var SCHEDULE = {
+          0: { open: 8 * 60, close: 14 * 60, label: "8:00 AM – 2:00 PM" },
+          1: { open: 7 * 60 + 30, close: 21 * 60 + 30, label: "7:30 AM – 9:30 PM" },
+          2: { open: 7 * 60 + 30, close: 21 * 60 + 30, label: "7:30 AM – 9:30 PM" },
+          3: { open: 7 * 60 + 30, close: 21 * 60 + 30, label: "7:30 AM – 9:30 PM" },
+          4: { open: 7 * 60 + 30, close: 21 * 60 + 30, label: "7:30 AM – 9:30 PM" },
+          5: { open: 7 * 60 + 30, close: 21 * 60 + 30, label: "7:30 AM – 9:30 PM" },
+          6: { open: 7 * 60 + 30, close: 21 * 60 + 30, label: "7:30 AM – 9:30 PM" }
+        };
+        function fmt(mins) {
+          var h = Math.floor(mins / 60), m = mins % 60, ap = h >= 12 ? "PM" : "AM";
+          var h12 = h % 12; if (h12 === 0) h12 = 12;
+          return h12 + (m ? ":" + (m < 10 ? "0" : "") + m : "") + " " + ap;
+        }
+        function updateStatus() {
+          var now = new Date();
+          var day = now.getDay();
+          var mins = now.getHours() * 60 + now.getMinutes();
+          var today = SCHEDULE[day];
+          var pill = document.getElementById("openStatus");
+          var text = document.getElementById("openStatusText");
+          document.getElementById("todayHours").textContent = today.label;
+          var isOpen = mins >= today.open && mins < today.close;
+          if (isOpen) {
+            pill.classList.remove("closed");
+            text.textContent = "Open now · Closes " + fmt(today.close);
+          } else {
+            pill.classList.add("closed");
+            if (mins < today.open) {
+              text.textContent = "Closed · Opens today at " + fmt(today.open);
+            } else {
+              var next = SCHEDULE[(day + 1) % 7];
+              text.textContent = "Closed · Opens tomorrow at " + fmt(next.open);
+            }
+          }
+          // Highlight today's row in the hours table
+          var rows = document.querySelectorAll("#hoursTable tr");
+          for (var i = 0; i < rows.length; i++) {
+            var days = rows[i].getAttribute("data-days").split(",");
+            rows[i].classList.toggle("today", days.indexOf(String(day)) !== -1);
+          }
+        }
+        updateStatus();
+        setInterval(updateStatus, 60000);
+
+        // ---- Checkout: any product's Order now button opens it for that item ----
+        var coDlg = document.getElementById("checkout");
+        var coItem = { name: "", price: 0 };
+        var coQty = 1;
+        function rs(n) { return "Rs " + n.toLocaleString("en-PK"); }
+        function coRender() {
+          document.getElementById("coName").textContent = coItem.name;
+          document.getElementById("coUnit").textContent = rs(coItem.price) + " each";
+          document.getElementById("coQtyOut").textContent = coQty;
+          document.getElementById("coTotal").textContent = rs(coItem.price * coQty);
+        }
+        document.querySelectorAll("[data-order]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            coItem = { name: btn.getAttribute("data-name"), price: parseInt(btn.getAttribute("data-price"), 10) || 0 };
+            coQty = 1;
+            coRender();
+            if (typeof coDlg.showModal === "function") coDlg.showModal();
+          });
+        });
+        document.getElementById("qtyMinus").addEventListener("click", function () {
+          if (coQty > 1) { coQty--; coRender(); }
+        });
+        document.getElementById("qtyPlus").addEventListener("click", function () {
+          if (coQty < 50) { coQty++; coRender(); }
+        });
+        document.getElementById("coClose").addEventListener("click", function () { coDlg.close(); });
+        coDlg.addEventListener("click", function (e) { if (e.target === coDlg) coDlg.close(); });
+        document.getElementById("coForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var pay = document.querySelector('input[name="coPay"]:checked');
+          var lines = [
+            "Hi! I'd like to place an order.",
+            "",
+            "Item: " + coItem.name,
+            "Quantity: " + coQty,
+            "Price: " + rs(coItem.price) + " each",
+            "Total: " + rs(coItem.price * coQty),
+            "",
+            "Name: " + document.getElementById("coCustName").value.trim(),
+            "Phone: " + document.getElementById("coCustPhone").value.trim(),
+            "Address: " + document.getElementById("coCustAddr").value.trim(),
+            "Payment: " + (pay ? pay.value : "Cash on delivery")
+          ];
+          var url = "https://wa.me/923001234567?text=" + encodeURIComponent(lines.join("\n"));
+          window.open(url, "_blank", "noopener");
+          coDlg.close();
+        });
+      })();
+    </script>
+  </body>
+</html>
